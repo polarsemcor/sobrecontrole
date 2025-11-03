@@ -1,0 +1,329 @@
+/* ==============================
+   VARIÁVEIS GLOBAIS
+================================ */
+:root {
+    --main-color: #4682B4;
+    --accent-color: #FFA500;
+    --bg-color: #f7f9fc;
+    --text-color: #333;
+    --light-text: #666;
+    --font-size: 16px;
+    --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    --border-radius: 8px;
+}
+
+/* ==============================
+   RESET
+================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    outline: none;
+    text-decoration: none;
+    font-family: "Roboto", sans-serif;
+    transition: all 0.3s ease;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-size: var(--font-size);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--border-radius);
+}
+
+/* ==============================
+   CONTAINER GLOBAL
+================================ */
+section {
+    padding: 6rem 2rem;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+
+/* ==============================
+   HEADER
+================================ */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: white;
+    box-shadow: var(--shadow);
+    z-index: 99;
+    transition: padding 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Estilo padrão */
+.header section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 2rem;
+}
+
+/* Estilo quando o header encolhe */
+header.shrink .header section {
+    padding: 0.5rem 2rem;
+}
+
+/* Logo menor */
+.logo img {
+    height: 60px;
+    width: auto;
+}
+
+/* Menu padrão */
+.navbar ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.navbar a {
+    color: var(--main-color);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.navbar a:hover {
+    background-color: var(--main-color);
+    color: white;
+}
+
+/* MENU MOBILE (hamburguer) */
+.menu-toggle {
+    display: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--main-color);
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+    .navbar {
+        display: none;
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    .navbar.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navbar ul {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .navbar a {
+        padding: 1rem;
+        background-color: #f0f0f0;
+        border-radius: 4px;
+    }
+}
+
+
+/* ==============================
+   HOME
+================================ */
+.home-container {
+    background-size: cover;
+    background-position: center;
+    color: white;
+    position: relative;
+    padding-top: 8rem;
+}
+
+.home-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(195, 182, 182, 0.5);
+    z-index: 1;
+}
+
+.conteudo {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+}
+
+.conteudo h3 {
+    font-size: 4rem;
+    color: var(--main-color);
+    margin-bottom: 1rem;
+    color: rgba(8, 8, 151, 0.756);
+}
+
+.conteudo p {
+    font-size: 1.2rem;
+    color: rgb(0, 0, 0);
+    margin-bottom: 1rem;
+}
+
+/* ==============================
+   PROJETO
+================================ */
+.title {
+    font-size: 2rem;
+    color: var(--main-color);
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+}
+
+.project .projeto {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.vicio1 {
+    width: 100%;
+    max-width: 400px;
+}
+
+.project .content {
+    background: white;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    flex: 1;
+}
+
+.project .content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.project .content p {
+    color: var(--light-text);
+}
+
+/* ==============================
+   DICAS
+================================ */
+.dicas {
+    font-size: 2.5rem;
+    color: var(--main-color);
+    margin-bottom: 1rem;
+
+}
+
+.subtitle{
+     font-size: 1.6rem;
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+    color: var(--main-color);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hint p{
+     color: var(--light-text);
+     font-size: 1.3rem;
+}
+.dica-box {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.dica-box h3 {
+    font-size: 1.3rem;
+    color: var(--main-color);
+    margin-bottom: 0.5rem;
+}
+
+.dica-box p {
+    color: var(--light-text);
+    font-size: 1.3rem;
+}
+.dicas-subcategoria {
+    font-size: 1.6rem;
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+    color: darkcyan;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ==============================
+   SOBRE NÓS
+================================ */
+.sobrenos {
+    font-size: 2.5rem;
+    color: var(--main-color);
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+}
+
+.pqdosite {
+    font-size: 1.5rem;
+    color: var(--accent-color);
+    margin: 2rem 0 1rem;
+    text-transform: uppercase;
+}
+
+.about-us .thisisus p {
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    color: var(--light-text);
+}
+
+.about-us .thisisus {
+    background-color: white;
+    padding: 2rem;
+    border-radius: darkcyan;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    max-width: 900px;
+    margin: 0 auto 2rem;
+}
+/* ==============================
+   RESPONSIVO
+================================ */
+@media (max-width: 768px) {
+    .header section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .project .projeto {
+        flex-direction: column;
+    }
+
+    .conteudo h3 {
+        font-size: 2rem;
+    }
+
+    .conteudo p {
+        font-size: 1rem;
+    }
+
+    .navbar ul {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
